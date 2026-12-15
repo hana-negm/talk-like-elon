@@ -1,0 +1,50 @@
+<!--
+  Talk Like Elon - web interface
+
+  How to run:
+    1. Start the API (see the repository root) and make port 8000 public.
+    2. Put its address in ui/config.js
+    3. cd ui && python -m http.server 5500
+    4. Open http://localhost:5500
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk Like Elon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Talk Like Elon</h1>
+      <p>Interview a small language model trained to imitate how he speaks.</p>
+      <p class="warning">Answers are written by an AI. They are not real quotes from Elon Musk and can be completely wrong.</p>
+      <p id="status">Checking the API…</p>
+    </header>
+
+    <form id="form">
+      <label for="question">Your question</label>
+      <textarea id="question" rows="3" maxlength="2000" placeholder="What do you think about Mars?" required></textarea>
+
+      <div class="settings">
+        <label>Max new tokens
+          <input id="tokens" type="number" min="1" max="512" step="1" value="128" required>
+        </label>
+        <label>Temperature <output id="tempValue">0.7</output>
+          <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7">
+        </label>
+        <button id="send">Ask</button>
+      </div>
+      <p class="hint">Each question is answered on its own. The model does not remember earlier ones.</p>
+    </form>
+
+    <p id="error" role="alert" hidden></p>
+    <section id="transcript" aria-live="polite"></section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
